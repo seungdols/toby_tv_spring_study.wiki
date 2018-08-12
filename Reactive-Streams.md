@@ -12,5 +12,5 @@
 ### Reactive 관련 유명한 두 그룹 
 
 * [Reactive Streams](http://www.reactive-streams.org/)
-* [ReactiveX}(http://reactivex.io/)
+* [ReactiveX](http://reactivex.io/)
 
