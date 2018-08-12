@@ -1,4 +1,4 @@
-# Chapter: Generics #1
+# Chapter: Generics
 
 ## Raw Type
 
@@ -77,11 +77,11 @@ List<?> list;
 
         List<Integer> integerList = new ArrayList<>();
 //        Quiz1)
-//        List<Number> numberList = integerList;
+//        List<Number> numberList = integerList; //compile error.
 
         ArrayList<Integer> arrayList = new ArrayList<>();
 //        Quiz2)
-//        List<Integer> integers = arrayList;
+//        List<Integer> integers = arrayList; // Ok.
     }
 ```
 
@@ -131,7 +131,7 @@ public class Generics {
 }
 ```
 
-
+위 코드 상에서 중요한 점은 `List<Object>`로 선언한 메소드 경우 `List<Integer> list = Arrays.asList`로 생성한 변수를 넣어주면 에러가 발생하게 된다. 이유는 `List<Integer>`는 `List<Object>`의 `subtype`이 아니다.
 
 
 
@@ -158,4 +158,55 @@ public class Generics {
 
 }
 ```
+
+
+
+```java
+    public static void main(String[] args) {
+        List<Integer> list = Arrays.asList(1,2,3,4,5,6,7);
+//        System.out.println(isEmpty(list));
+
+        System.out.println(frequency(list, 3));
+    }
+
+    //generics
+//    static <T> long frequency(List<T> list,  T elem) {
+//        return list.stream().filter(s -> s.equals(elem)).count();
+//    }
+
+    //wildcards
+    static long frequency(List<?> list,  Object elem) {
+        return list.stream().filter(s -> s.equals(elem)).count();
+    }
+
+    //generics
+//    private static <T> boolean isEmpty(List<T> list) {
+//        return list.size() == 0;
+//    }
+
+    //wildcards
+//    private static boolean isEmpty(List<?> list) {
+//        return list.size() == 0;
+//    }
+```
+
+`Java` 사상에서는 위의 예시에 있어서는 `Wildcards`로 작성하는 것이 더 맞다고 한다. `generics`로 작성하면 설계가 노출 될 수 있다. 
+
+```java
+    public static void main(String[] args) {
+        List<Integer> list = Arrays.asList();
+        System.out.println(max(list));
+    }
+
+//    static <T extends Comparable<T>> T max(List<T> list) {
+//        return list.stream().reduce((a, b) -> a.compareTo(b) > 0 ? a : b).get();
+//    }
+
+    //wildcards
+    static <T extends Comparable<? super T>> T max(List<? extends T> list) {
+        return list.stream().reduce((a, b) -> a.compareTo(b) > 0 ? a : b).get();
+    }
+```
+
+`method` 내부에서 사용 되는 경우는 상위 경계, 외부에서 사용 되는 경우는 하위 경계로 선언을 해준다. 
 
